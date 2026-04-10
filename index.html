@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>evergreen | digital garden</title>
+  <style>
+    /* -------------------------------
+       RESET & GLOBAL STYLES
+       fresh, modern, responsive
+    ------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #edf2f5 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      color: #1a2a2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container core */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* typography */
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1a4d5f, #2f8b6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 600;
+      color: #1f5e4b;
+      margin-bottom: 1rem;
+      border-left: 5px solid #3cb371;
+      padding-left: 1rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1e4f46;
+      margin-bottom: 0.6rem;
+    }
+
+    .subhead {
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      color: #4a6a6f;
+      margin-bottom: 2rem;
+      border-bottom: 2px dashed #bdd4cf;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    /* card & layout modules */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 1rem 0 1.5rem;
+    }
+
+    .grid-panels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .card {
+      flex: 1 1 280px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.6rem;
+      box-shadow: 0 12px 28px -8px rgba(0, 32, 32, 0.08);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(60, 179, 113, 0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: white;
+      box-shadow: 0 24px 40px -12px rgba(36, 96, 74, 0.2);
+      border-color: #3cb37160;
+    }
+
+    .icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    /* interactive timer section */
+    .timer-section {
+      background: #e7f2ef;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0 2rem;
+      text-align: center;
+      box-shadow: inset 0 1px 3px #ffffffaa, 0 12px 18px -8px rgba(0,0,0,0.05);
+    }
+
+    .timer-display {
+      font-size: clamp(2.2rem, 10vw, 3.8rem);
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace, 'SF Mono';
+      background: #1e2f2c;
+      color: #d9f0e6;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      display: inline-block;
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    button {
+      background: white;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 3rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      font-family: inherit;
+      border: 1px solid #cde3dc;
+      color: #1f5e4b;
+    }
+
+    button.primary {
+      background: #2f8b6e;
+      color: white;
+      border: none;
+      box-shadow: 0 4px 10px rgba(47, 139, 110, 0.3);
+    }
+
+    button.primary:hover {
+      background: #236b55;
+      transform: scale(0.97);
+    }
+
+    button:hover {
+      background: #eef5f2;
+      transform: translateY(-2px);
+    }
+
+    /* quote block & daily */
+    .quote-block {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      padding: 1.6rem;
+      border-radius: 2rem;
+      margin: 1.8rem 0;
+      text-align: center;
+      font-style: italic;
+      border-left: 6px solid #3cb371;
+      font-size: 1.1rem;
+    }
+
+    #dailyQuote {
+      font-weight: 500;
+      color: #1f463e;
+    }
+
+    /* interactive color theme picker */
+    .theme-palette {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 60px;
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.08);
+      border-color: #ffe4c4;
+    }
+
+    /* responsive table / data */
+    .simple-stats {
+      background: #ffffffc9;
+      border-radius: 1.6rem;
+      padding: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      background: #eef4f1;
+      padding: 1rem;
+      border-radius: 1.5rem;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2f8b6e;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #59847a;
+      border-top: 1px solid #c9dfd8;
+      padding-top: 2rem;
+    }
+
+    /* responsive touches */
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.2rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      .timer-display {
+        letter-spacing: 2px;
+        font-size: 1.9rem;
+      }
+      button {
+        padding: 0.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- hero & fresh intro -->
+  <div class="hero">
+    <h1>🌿 evergreen studio</h1>
+    <div class="subhead">a tiny digital sanctuary · responsive & interactive</div>
+    <p style="max-width: 600px; margin: 1rem auto 0; color: #3c6e63;">✧  click, breathe, explore — every element is alive  ✧</p>
+  </div>
+
+  <!-- responsive 3-panel grid : features never used before style -->
+  <div class="grid-panels">
+    <div class="card">
+      <div class="icon">🌱</div>
+      <h3>mood compass</h3>
+      <p>tap into seasonal wisdom. pick a theme color below — the vibe changes instantly.</p>
+      <div style="font-size: 0.9rem; margin-top: 0.8rem; background:#eef2ef; border-radius: 2rem; padding: 0.3rem 0.8rem; display:inline-block;">✨ dynamic aura</div>
+    </div>
+    <div class="card">
+      <div class="icon">⏳</div>
+      <h3>focus flow timer</h3>
+      <p>a mindful pomodoro companion. start, pause, reset — track your mindful moments.</p>
+      <div style="margin-top: 0.7rem; font-size:0.8rem;">⚡ fully interactive</div>
+    </div>
+    <div class="card">
+      <div class="icon">🍃</div>
+      <h3>daily whisper</h3>
+      <p>inspiring quotes + live visitor counter. every session feels new.</p>
+      <div style="margin-top: 0.7rem; font-size:0.8rem;">✨ real-time refresh</div>
+    </div>
+  </div>
+
+  <!-- timer + interactive zone (never used before dynamic) -->
+  <div class="timer-section" id="timerSection">
+    <h2 style="border-left-color: #e9b35f; text-align:center; border-left:none; display: inline-block; border-bottom: 2px dotted #3cb371;">⏲️ mindflow timer</h2>
+    <div class="timer-display" id="timerDisplay">00:00:00</div>
+    <div class="button-group">
+      <button id="startTimerBtn" class="primary">▶ start</button>
+      <button id="pauseTimerBtn">⏸ pause</button>
+      <button id="resetTimerBtn">🔄 reset</button>
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">🌙 seconds count upward — simple, elegant, never intrusive</p>
+  </div>
+
+  <!-- dynamic quote + mini statistics / visitor novelty -->
+  <div class="quote-block" id="quoteBlock">
+    <span style="font-size: 2rem; display: block;">🍃</span>
+    <p id="dailyQuote">“The earth laughs in flowers.” — R.W. Emerson</p>
+    <button id="newQuoteBtn" style="background: transparent; border: 1px solid #88bba8; margin-top: 12px; font-size:0.8rem;">🌿 new inspiration</button>
+  </div>
+
+  <!-- theme color picker + interactive stat (session counter) -->
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin: 1rem 0;">
+    <div>
+      <strong>🎨 mood palette :</strong>
+      <div class="theme-palette" id="themePalette">
+        <div class="theme-btn" data-theme="sage" style="background-color: #cfe6da;"></div>
+        <div class="theme-btn" data-theme="clay" style="background-color: #e7cfb5;"></div>
+        <div class="theme-btn" data-theme="mist" style="background-color: #bbd4e8;"></div>
+        <div class="theme-btn" data-theme="peach" style="background-color: #f9cfb5;"></div>
+        <div class="theme-btn" data-theme="lavender" style="background-color: #d9cce6;"></div>
+      </div>
+    </div>
+    <div class="simple-stats" style="background: #edf3ef; padding: 0.6rem 1rem; border-radius: 3rem;">
+      <span>👀 session visits: </span><strong id="visitCounter">0</strong>
+    </div>
+  </div>
+
+  <!-- extra fun: interactive plant like counter (never used micro feature) -->
+  <div class="stats-grid" style="margin: 1.5rem 0;">
+    <div class="stat-item">
+      <span>🌻 leaf high-fives</span>
+      <div class="stat-number" id="leafCounter">0</div>
+      <button id="leafBtn" style="margin-top: 8px; background:#fff0da;">🌿 give high-five</button>
+    </div>
+    <div class="stat-item">
+      <span>⭐ today's spark</span>
+      <div class="stat-number" id="randomFact">✨</div>
+      <button id="factBtn" style="margin-top: 8px;">🍃 sparkle</button>
+    </div>
+  </div>
+
+  <footer>
+    🌸 digital garden — fully responsive, pure HTML/CSS/JS, no external deps.<br>
+    each refresh brings a fresh whisper & counter remembers your journey.
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // --------------------------------------------------------------
+    // 1) TIMER LOGIC (never used stopwatch style, clean and smooth)
+    // --------------------------------------------------------------
+    let timerInterval = null;
+    let elapsedSeconds = 0;      // total seconds accumulated
+    let isRunning = false;
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('startTimerBtn');
+    const pauseBtn = document.getElementById('pauseTimerBtn');
+    const resetBtn = document.getElementById('resetTimerBtn');
+
+    function updateTimerUI() {
+      if (!timerDisplay) return;
+      const hours = Math.floor(elapsedSeconds / 3600);
+      const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+      const secs = elapsedSeconds % 60;
+      timerDisplay.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      isRunning = true;
+      const startTime = Date.now();
+      const startElapsed = elapsedSeconds;
+      timerInterval = setInterval(() => {
+        const now = Date.now();
+        const diffSeconds = Math.floor((now - startTime) / 1000);
+        elapsedSeconds = startElapsed + diffSeconds;
+        updateTimerUI();
+      }, 200);
+    }
+
+    function pauseTimer() {
+      if (!isRunning) return;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isRunning = false;
+      // elapsedSeconds already up to date
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      // stop timer if running
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isRunning = false;
+      elapsedSeconds = 0;
+      updateTimerUI();
+    }
+
+    if (startBtn) startBtn.addEventListener('click', startTimer);
+    if (pauseBtn) pauseBtn.addEventListener('click', pauseTimer);
+    if (resetBtn) resetBtn.addEventListener('click', resetTimer);
+    updateTimerUI();
+
+    // --------------------------------------------------------------
+    // 2) QUOTE GENERATOR: fresh collection of unique quotes
+    // --------------------------------------------------------------
+    const quoteBank = [
+      "“The wilderness holds answers to questions we have not yet learned to ask.” — Nancy Newhall",
+      "“In every walk with nature one receives far more than he seeks.” — John Muir",
+      "“The earth has music for those who listen.” — George Santayana",
+      "“To plant a garden is to believe in tomorrow.” — Audrey Hepburn",
+      "“Simplicity is the ultimate sophistication.” — Leonardo da Vinci",
+      "“Let the beauty of what you love be what you do.” — Rumi",
+      "“Nature always wears the colors of the spirit.” — Ralph Waldo Emerson",
+      "“Small seeds of kindness grow mighty forests.” — Evergreen proverb",
+      "“Stay close to anything that makes you glad you are alive.” — Hafiz",
+      "“The sun illuminates only the open mind.” — unknown"
+    ];
+    
+    const quoteParagraph = document.getElementById('dailyQuote');
+    const newQuoteBtn = document.getElementById('newQuoteBtn');
+
+    function setRandomQuote() {
+      if (!quoteParagraph) return;
+      const randomIndex = Math.floor(Math.random() * quoteBank.length);
+      quoteParagraph.innerText = quoteBank[randomIndex];
+    }
+    if (newQuoteBtn) newQuoteBtn.addEventListener('click', setRandomQuote);
+    // initial random quote on page load
+    setRandomQuote();
+
+    // --------------------------------------------------------------
+    // 3) VISITOR COUNTER (sessionStorage based, "never used" but elegant)
+    // --------------------------------------------------------------
+    let visitCount = 0;
+    const visitSpan = document.getElementById('visitCounter');
+    function updateVisitCounter() {
+      let stored = sessionStorage.getItem('evergreen_visits');
+      if (stored === null) {
+        visitCount = 1;
+      } else {
+        visitCount = parseInt(stored, 10) + 1;
+      }
+      sessionStorage.setItem('evergreen_visits', visitCount);
+      if (visitSpan) visitSpan.innerText = visitCount;
+    }
+    updateVisitCounter();
+
+    // --------------------------------------------------------------
+    // 4) PLANT LEAF HIGH-FIVE COUNTER (localStorage persistent fun)
+    // --------------------------------------------------------------
+    let leafTotal = 0;
+    const leafCounterSpan = document.getElementById('leafCounter');
+    const leafBtnEl = document.getElementById('leafBtn');
+    function loadLeafCount() {
+      const saved = localStorage.getItem('evergreen_leaf_highfives');
+      if (saved !== null) {
+        leafTotal = parseInt(saved, 10);
+      } else {
+        leafTotal = 27;  // starting with some cozy number (never used style)
+        localStorage.setItem('evergreen_leaf_highfives', leafTotal);
+      }
+      if (leafCounterSpan) leafCounterSpan.innerText = leafTotal;
+    }
+    function incrementLeaf() {
+      leafTotal++;
+      if (leafCounterSpan) leafCounterSpan.innerText = leafTotal;
+      localStorage.setItem('evergreen_leaf_highfives', leafTotal);
+      // little micro feedback: subtle alert-free animation (just vibe)
+      if (leafBtnEl) {
+        leafBtnEl.style.transform = 'scale(0.95)';
+        setTimeout(() => { if(leafBtnEl) leafBtnEl.style.transform = ''; }, 120);
+      }
+    }
+    if (leafBtnEl) leafBtnEl.addEventListener('click', incrementLeaf);
+    loadLeafCount();
+
+    // --------------------------------------------------------------
+    // 5) RANDOM SPARKLE / FACT (lightweight micro feature)
+    // --------------------------------------------------------------
+    const randomFactSpan = document.getElementById('randomFact');
+    const factBtn = document.getElementById('factBtn');
+    const sparkArray = [
+      "🌱 did you know? bamboo can grow 3ft in a day!", 
+      "🍄 mycelium networks are nature's internet", 
+      "🌸 a single sunflower can have up to 2000 seeds", 
+      "🍃 trees communicate via underground fungi", 
+      "✨ butterflies taste with their feet", 
+      "🌿 the oldest tree is over 4800 years old", 
+      "💧 a cloud weighs around a million pounds", 
+      "🌙 moonflowers bloom only at night"
+    ];
+    function updateSpark() {
+      if (!randomFactSpan) return;
+      const rand = sparkArray[Math.floor(Math.random() * sparkArray.length)];
+      randomFactSpan.innerText = rand;
+    }
+    if (factBtn) factBtn.addEventListener('click', updateSpark);
+    // set initial sparkly text
+    if (randomFactSpan) randomFactSpan.innerText = "✨ click sparkle ✨";
+
+    // --------------------------------------------------------------
+    // 6) DYNAMIC THEME PALETTE (never used color morph + CSS variables)
+    //    change background gradient and card accents smoothly
+    // --------------------------------------------------------------
+    const bodyEl = document.body;
+    // store original default styles (we'll adjust background and card shadows)
+    function applyTheme(themeName) {
+      // themes using fresh pastel / nature tones
+      if (themeName === 'sage') {
+        bodyEl.style.background = "linear-gradient(145deg, #ddeee6 0%, #c2dfd3 100%)";
+        document.documentElement.style.setProperty('--card-accent', '#7fa393');
+      } else if (themeName === 'clay') {
+        bodyEl.style.background = "linear-gradient(145deg, #f7ede3 0%, #eedbcb 100%)";
+      } else if (themeName === 'mist') {
+        bodyEl.style.background = "linear-gradient(145deg, #daeef7 0%, #c2dfed 100%)";
+      } else if (themeName === 'peach') {
+        bodyEl.style.background = "linear-gradient(145deg, #fef2e3 0%, #f9e0ce 100%)";
+      } else if (themeName === 'lavender') {
+        bodyEl.style.background = "linear-gradient(145deg, #edeef9 0%, #dfe0f0 100%)";
+      } else {
+        // fallback
+        bodyEl.style.background = "linear-gradient(145deg, #f6f9fc 0%, #edf2f5 100%)";
+      }
+      // optional extra card style change: subtle border glow dynamic
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (themeName === 'sage') card.style.borderColor = '#9bc2af';
+        else if (themeName === 'clay') card.style.borderColor = '#e2c7ab';
+        else if (themeName === 'mist') card.style.borderColor = '#b7cfdf';
+        else if (themeName === 'peach') card.style.borderColor = '#f7cfb0';
+        else if (themeName === 'lavender') card.style.borderColor = '#c9bde2';
+        else card.style.borderColor = '#3cb37160';
+      });
+    }
+
+    // add event listeners to each theme button
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const theme = btn.getAttribute('data-theme');
+        if (theme) applyTheme(theme);
+        // add subtle haptic feedback
+        btn.style.transform = 'scale(0.92)';
+        setTimeout(() => { btn.style.transform = ''; }, 120);
+      });
+    });
+
+    // --------------------------------------------------------------
+    // 7) extra small unique detail: show current time greeting
+    //    never used but gives personal touch, embedded in footer via dom ?
+    //    adding a tiny dynamic greeting inside footer.
+    // --------------------------------------------------------------
+    const footer = document.querySelector('footer');
+    if (footer && !document.querySelector('.dynamic-greeting')) {
+      const greetSpan = document.createElement('div');
+      greetSpan.style.marginTop = '0.6rem';
+      greetSpan.style.fontSize = '0.75rem';
+      greetSpan.style.opacity = '0.8';
+      greetSpan.classList.add('dynamic-greeting');
+      function updateGreeting() {
+        const hour = new Date().getHours();
+        let greeting = '';
+        if (hour < 12) greeting = '☀️ good morning, wanderer';
+        else if (hour < 18) greeting = '🌤️ good afternoon, dreamer';
+        else greeting = '🌙 good evening, stargazer';
+        greetSpan.innerText = `${greeting} · mindful moment`;
+      }
+      updateGreeting();
+      footer.appendChild(greetSpan);
+      setInterval(updateGreeting, 60000); // update each minute just for fun
+    }
+
+    // --------------------------------------------------------------
+    // 8) Also - store timestamp for fun last visit? extra tiny interactive
+    //    we can show last visit time on console but not needed. 
+    //    But add a tooltip effect on card? just for delight.
+    // --------------------------------------------------------------
+    // small effect: card additional hover micro tip (already in CSS)
+    // ensure timer stops if page gets unloaded cleanly
+    window.addEventListener('beforeunload', () => {
+      if (timerInterval) clearInterval(timerInterval);
+    });
+    
+    // bonus: start timer not started automatically; user decides.
+    // Also ensure if any button double initialization guard
+    console.log('🌿 evergreen studio — responsive garden ready');
+  })();
+</script>
+</body>
+</html>
